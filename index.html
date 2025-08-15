@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐉 RyyVerse Security Labs</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Courier New', Courier, monospace;
+      background: black;
+      color: #00ff9c;
+      overflow-x: hidden;
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+      font-size: 2rem;
+      font-weight: bold;
+      background: linear-gradient(90deg, #00ff9c, #7f00ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 5px #00ff9c, 0 0 10px #7f00ff; }
+      to { text-shadow: 0 0 15px #00ff9c, 0 0 30px #7f00ff; }
+    }
+    .matrix-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: black;
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+    }
+    .lab-container {
+      max-width: 900px;
+      margin: 50px auto;
+      background: rgba(0,0,0,0.8);
+      padding: 20px;
+      border: 1px solid #00ff9c;
+      border-radius: 10px;
+    }
+    .challenge {
+      margin-bottom: 30px;
+    }
+    footer {
+      text-align: center;
+      padding: 10px;
+      font-size: 0.9rem;
+      color: #888;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+  <div class="matrix-bg">
+    <canvas id="matrixCanvas"></canvas>
+  </div>
+  <header>🐉 RyyVerse Security Labs</header>
+  <div class="lab-container">
+    <h2>Selamat datang, Agent Ryy</h2>
+    <p>Latih kemampuan bug bounty-mu di simulator ini. Selesaikan semua tantangan untuk mendapatkan sertifikat!</p>
+    <div class="challenge">[Tantangan interaktif di sini]</div>
+  </div>
+  <footer>Crafted with ⚡ by <strong>Tuan Ryy</strong></footer>
+  <script>
+    const canvas = document.getElementById('matrixCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.height = window.innerHeight;
+    canvas.width = window.innerWidth;
+    const letters = 'アカサタナハマヤラワ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+    const fontSize = 14;
+    const columns = canvas.width / fontSize;
+    const drops = [];
+    for (let x = 0; x < columns; x++) drops[x] = 1;
+    function draw() {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#0F0';
+      ctx.font = fontSize + 'px monospace';
+      for (let i = 0; i < drops.length; i++) {
+        const text = letters[Math.floor(Math.random() * letters.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+      }
+    }
+    setInterval(draw, 35);
+  </script>
+</body>
+</html>
